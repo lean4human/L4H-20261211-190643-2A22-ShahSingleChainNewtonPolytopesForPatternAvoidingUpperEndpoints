@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190643-2A22-ShahSingleChainNewtonPolytopesForPatternAvoidingUpperEndpoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every permutation size $n$ and every $u,w\\in S_n$ with $u\\leq w$ in strong Bruhat order, suppose that $w$ avoids both $4231$ and $3142$. Does the Postnikov–Stanley polynomial $D_u^w$ have a single-chain Newton polytope? Equivalently, must there be a saturated chain $C$ from $u$ to $w$ such that $\\operatorname{supp}(m_C)=\\operatorname{supp}(D_u^w)$?",
+          "title": "Single-chain Newton polytopes under pattern avoidance at the upper endpoint",
+          "value": "An affirmative answer would give a sufficient condition on the upper permutation for every interval ending there to have a single chain that realizes the entire monomial support. A counterexample would exhibit a bad interval with an upper permutation that avoids both patterns."
+        },
+        "zh": {
+          "statement": "对任意置换规模 $n$ 及强 Bruhat 序中满足 $u\\leq w$ 的任意 $u,w\\in S_n$，假设上端点 $w$ 同时规避模式 $4231$ 和 $3142$。Postnikov–Stanley 多项式 $D_u^w$ 是否总有单链牛顿多面体？等价地，是否总存在一条从 $u$ 到 $w$ 的饱和链 $C$，使 $\\operatorname{supp}(m_C)=\\operatorname{supp}(D_u^w)$？",
+          "title": "上端点规避模式时的单链牛顿多面体",
+          "value": "正面答案将给出只取决于上端点的充分条件，保证每个以上端点为终点的区间都有一条实现全部单项式支撑的饱和链。反例将给出一个上端点规避两种模式的坏区间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kian C. Shah"
+        ],
+        "locator": "Conclusion, Section Five, Open Problems and Perspectives, the fallback question of Open Problem Two, page twelve. See also Remark Three dot Four and Table Three, page seven.",
+        "path": "README.md",
+        "prior_credit": "Kian C. Shah posed this question. Alexander Postnikov and Richard P. Stanley introduced the polynomials. S. An, K. Tung, and Y. Zhang proved the single-chain property for dual Schubert polynomials and proposed the earlier pattern conjecture that motivated Shah's question.",
+        "revision": "7541a52eb0dc72149dd65d611ee36a8c609a4389",
+        "sha256": "c181030d2f61dd86c6eeb0ae377225a3621f73a0ce750100b56de94b0a6d5a01"
+      },
+      "state": "preparing",
+      "target_digest": "6e895dc33b955743ddecd116c8e270d21a80a7da5ef9e51a2037ecf25bf74317"
+    }
+  }
 }
