@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $S_n$ for the permutations of $\\{1,\\ldots,n\\}$.",
+      "id": "permutation-domain",
+      "lean_fragment": "  ∀ (n : Nat) (u w : List Nat),\n    let values := (List.range n).map Nat.succ\n    u.Perm values → w.Perm values → avoidsBoth w →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In one-line notation, an upward cover swaps positions $a<b$ of a permutation $v$ when $v(a)<v(b)$ and there is no $a<c<b$ with $v(a)<v(c)<v(b)$.",
+      "id": "upward-covers",
+      "lean_fragment": "  let swap := fun (v : List Nat) (positions : Nat × Nat) =>\n    (v.set positions.1 (v.getD positions.2 0)).set positions.2 (v.getD positions.1 0)\n  let isCover := fun (v : List Nat) (positions : Nat × Nat) =>\n    let a := positions.1\n    let b := positions.2\n    a < b ∧ b < v.length ∧ v.getD a 0 < v.getD b 0 ∧\n      ∀ (k : Nat), a < k → k < b → ¬ (v.getD a 0 < v.getD k 0 ∧ v.getD k 0 < v.getD b 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In strong Bruhat order, $u\\leq w$ means there is a sequence of such covers from $u$ to $w$. Such a sequence is a saturated chain, with the empty sequence allowed for equal endpoints.",
+      "id": "bruhat-comparability",
+      "lean_fragment": "  let isChain := fun (u w : List Nat) (steps : List (Nat × Nat)) =>\n    steps.foldl swap u = w ∧\n      ∀ (i : Nat), i < steps.length →\n        isCover ((steps.take i).foldl swap u) (steps.getD i (0, 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation contains a pattern if some subsequence has the same relative order as that pattern. It avoids the pattern if no such subsequence exists. The avoidance assumption is on $w$ alone, and the question includes every lower endpoint $u\\leq w$.",
+      "id": "upper-pattern-avoidance",
+      "lean_fragment": "  let avoidsBoth := fun (w : List Nat) =>\n    ∀ (i j k l : Nat), i < j → j < k → k < l → l < w.length →\n      let a := w.getD i 0\n      let b := w.getD j 0\n      let c := w.getD k 0\n      let d := w.getD l 0\n      ¬ (d < b ∧ b < c ∧ c < a) ∧ ¬ (b < d ∧ d < a ∧ a < c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cover swapping $a$ and $b$ has label $x_a+\\cdots+x_{b-1}$. Let $m_C$ be the product of these labels along the chain $C$, and let $\\ell(v)$ be the inversion count of $v$. The polynomial is\n$$\nD_u^w=\\frac{1}{(\\ell(w)-\\ell(u))!}\\sum_C m_C,\n$$\nwhere the sum runs over all saturated chains from $u$ to $w$. Here $\\operatorname{supp}$ is the set of exponent vectors of monomials with nonzero coefficient. The positivity of the chain weights' nonzero coefficients gives $\\operatorname{supp}(D_u^w)=\\bigcup_C\\operatorname{supp}(m_C)$.",
+      "id": "chain-and-polynomial-support",
+      "lean_fragment": "  let hasMonomial := fun (n : Nat) (steps : List (Nat × Nat)) (exponents : List Nat) =>\n    ∃ choices : List Nat, choices.length = steps.length ∧\n      (∀ (i : Nat), i < steps.length →\n        let positions := steps.getD i (0, 0)\n        positions.1 ≤ choices.getD i 0 ∧ choices.getD i 0 < positions.2) ∧\n      exponents = (List.range (n - 1)).map (fun k => (choices.filter (fun j => j == k)).length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the Postnikov–Stanley polynomial $D_u^w$ have a single-chain Newton polytope? Equivalently, must there be a saturated chain $C$ from $u$ to $w$ such that $\\operatorname{supp}(m_C)=\\operatorname{supp}(D_u^w)$?",
+      "id": "single-dominant-chain",
+      "lean_fragment": "    ∃ steps : List (Nat × Nat), isChain u w steps ∧\n      ∀ exponents : List Nat,\n        hasMonomial n steps exponents ↔\n          ∃ other : List (Nat × Nat), isChain u w other ∧ hasMonomial n other exponents",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7541a52eb0dc72149dd65d611ee36a8c609a4389",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses Shah's fallback question as the existence of one saturated strong Bruhat chain that produces every monomial of the Postnikov–Stanley polynomial of its interval.",
+      "credit": "Kian C. Shah posed the fallback question. Alexander Postnikov and Richard P. Stanley introduced the polynomials. S. An, K. Tung and Y. Zhang proved the single chain property for dual Schubert polynomials and proposed the earlier pattern conjecture that motivated Shah's question.",
+      "motivation": "The first counterexample found by Shah has an upper endpoint that avoids the pattern four two three one and contains the pattern three one four two. Testing avoidance of both patterns asks whether an upper endpoint alone can guarantee the single chain property throughout the intervals ending there.",
+      "statement": "For every permutation size $n$ and every $u,w\\in S_n$ with $u\\leq w$ in strong Bruhat order, suppose that $w$ avoids both $4231$ and $3142$. Does the Postnikov–Stanley polynomial $D_u^w$ have a single-chain Newton polytope? Equivalently, must there be a saturated chain $C$ from $u$ to $w$ such that $\\operatorname{supp}(m_C)=\\operatorname{supp}(D_u^w)$?",
+      "title": "Single-chain Newton polytopes under pattern avoidance at the upper endpoint"
+    },
+    "zh": {
+      "contribution": "这一形式化将 Shah 的后备子问表述为饱和链的存在性，要求同一条强 Bruhat 饱和链产生所在区间的 Postnikov–Stanley 多项式的全部单项式。",
+      "credit": "Kian C. Shah 提出了后备子问。Alexander Postnikov 和 Richard P. Stanley 引入了这种多项式。S. An、K. Tung 和 Y. Zhang 证明了对偶 Schubert 多项式的单链性质，并提出了启发 Shah 这个子问的早期模式猜想。",
+      "motivation": "Shah 找到的第一个反例，其上端点规避四二三一模式，却包含三一四二模式。他进一步问，同时规避这两种模式能否仅凭上端点保证所有以它为上端点的区间都具有单链性质。",
+      "statement": "对任意置换规模 $n$ 及强 Bruhat 序中满足 $u\\leq w$ 的任意 $u,w\\in S_n$，假设上端点 $w$ 同时规避模式 $4231$ 和 $3142$。Postnikov–Stanley 多项式 $D_u^w$ 是否总有单链牛顿多面体？等价地，是否总存在一条从 $u$ 到 $w$ 的饱和链 $C$，使 $\\operatorname{supp}(m_C)=\\operatorname{supp}(D_u^w)$？",
+      "title": "上端点规避模式时的单链牛顿多面体"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190643-2A22-ShahSingleChainNewtonPolytopesForPatternAvoidingUpperEndpoints",
+  "review_scope": {
+    "boundary_cases": "When the endpoints coincide the empty chain has constant weight one and a zero exponent vector. At size zero only the empty permutation occurs and the exponent list is empty. With fewer than four positions both avoidance conditions hold automatically. Invalid exponent list lengths fail membership in either support.",
+    "correspondence": {
+      "conclusion": "There is one saturated chain between the given endpoints whose weight contains an exponent vector exactly when some saturated chain between those endpoints contains it.",
+      "correspondence": "The prefix of the swap list determines the current permutation. Each cover label contributes one variable chosen from its consecutive indices. The product has nonnegative coefficients and the factorial divisor is positive, so the union of chain supports is exactly the polynomial support.",
+      "definitions": "Definitions One dot One through One dot Three and Notation Two give the upward covers, chain weights and support equality. Definition One dot Five specifies pattern containment by relative order at increasing positions. The target represents these objects by lists of values, swaps and exponents.",
+      "hypotheses": "Both endpoints belong to the same symmetric group. A saturated chain witnesses strong Bruhat comparability. The two avoidance conditions apply only to the upper endpoint, so every comparable lower endpoint is eligible.",
+      "reviewer": "site-review-T5bUF3jjYay4yZgQ2oxRHhKkOBMa1nt3FoAdARZYVfo",
+      "scope": "The registered proposition gives the affirmative direction of Shah's expressly posed fallback subquestion. The hypothesis is on the upper endpoint alone. The full eight-pattern characterization, the two-endpoint conjecture and the question about slides concern distinct statements.",
+      "source_statement": "Shah's Open Problem Two on printed page twelve explicitly asks whether the Postnikov–Stanley polynomial has the single chain property for every lower endpoint whenever the upper endpoint avoids the patterns four two three one and three one four two."
+    },
+    "dependencies": "The support translation uses distributivity, positive coefficients of the chain expansions and the positive common factorial factor from Notation Two. The Lean target imports the Mathlib list permutation module and encodes support by choices of variable indices.",
+    "domains": "Use finite permutations of the positive integers from one through the common size. List positions and variable indices are zero-based in Lean. An exponent list gives multiplicities for the variables before the final position.",
+    "nonvacuity": "Identity permutations meet both pattern requirements in every size. In size two the increasing and decreasing permutations are joined by a single upward cover, so the hypotheses include an interval with distinct endpoints and a nonconstant chain weight.",
+    "preparer": "site-publication-7541a52eb0dc72149dd65d611ee36a8c609a4389",
+    "reviewer": "site-review-T5bUF3jjYay4yZgQ2oxRHhKkOBMa1nt3FoAdARZYVfo",
+    "source_sha256": "c181030d2f61dd86c6eeb0ae377225a3621f73a0ce750100b56de94b0a6d5a01",
+    "target_digest": "6e895dc33b955743ddecd116c8e270d21a80a7da5ef9e51a2037ecf25bf74317"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kian C. Shah"
+    ],
+    "locator": "Conclusion, Section Five, Open Problems and Perspectives, the fallback question of Open Problem Two, page twelve. See also Remark Three dot Four and Table Three, page seven.",
+    "path": "README.md",
+    "prior_credit": "Kian C. Shah posed this question. Alexander Postnikov and Richard P. Stanley introduced the polynomials. S. An, K. Tung, and Y. Zhang proved the single-chain property for dual Schubert polynomials and proposed the earlier pattern conjecture that motivated Shah's question.",
+    "revision": "7541a52eb0dc72149dd65d611ee36a8c609a4389",
+    "sha256": "c181030d2f61dd86c6eeb0ae377225a3621f73a0ce750100b56de94b0a6d5a01"
+  },
+  "source_digest": "c181030d2f61dd86c6eeb0ae377225a3621f73a0ce750100b56de94b0a6d5a01",
+  "sources": {
+    "README.md": {
+      "sha256": "c181030d2f61dd86c6eeb0ae377225a3621f73a0ce750100b56de94b0a6d5a01"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Permutation\n\ndef wishpool_target_prop : Prop :=\n  let avoidsBoth := fun (w : List Nat) =>\n    ∀ (i j k l : Nat), i < j → j < k → k < l → l < w.length →\n      let a := w.getD i 0\n      let b := w.getD j 0\n      let c := w.getD k 0\n      let d := w.getD l 0\n      ¬ (d < b ∧ b < c ∧ c < a) ∧ ¬ (b < d ∧ d < a ∧ a < c)\n  let swap := fun (v : List Nat) (positions : Nat × Nat) =>\n    (v.set positions.1 (v.getD positions.2 0)).set positions.2 (v.getD positions.1 0)\n  let isCover := fun (v : List Nat) (positions : Nat × Nat) =>\n    let a := positions.1\n    let b := positions.2\n    a < b ∧ b < v.length ∧ v.getD a 0 < v.getD b 0 ∧\n      ∀ (k : Nat), a < k → k < b → ¬ (v.getD a 0 < v.getD k 0 ∧ v.getD k 0 < v.getD b 0)\n  let isChain := fun (u w : List Nat) (steps : List (Nat × Nat)) =>\n    steps.foldl swap u = w ∧\n      ∀ (i : Nat), i < steps.length →\n        isCover ((steps.take i).foldl swap u) (steps.getD i (0, 0))\n  let hasMonomial := fun (n : Nat) (steps : List (Nat × Nat)) (exponents : List Nat) =>\n    ∃ choices : List Nat, choices.length = steps.length ∧\n      (∀ (i : Nat), i < steps.length →\n        let positions := steps.getD i (0, 0)\n        positions.1 ≤ choices.getD i 0 ∧ choices.getD i 0 < positions.2) ∧\n      exponents = (List.range (n - 1)).map (fun k => (choices.filter (fun j => j == k)).length)\n  ∀ (n : Nat) (u w : List Nat),\n    let values := (List.range n).map Nat.succ\n    u.Perm values → w.Perm values → avoidsBoth w →\n    (∃ steps : List (Nat × Nat), isChain u w steps) →\n    ∃ steps : List (Nat × Nat), isChain u w steps ∧\n      ∀ exponents : List Nat,\n        hasMonomial n steps exponents ↔\n          ∃ other : List (Nat × Nat), isChain u w other ∧ hasMonomial n other exponents\n",
+    "state": "preparing",
+    "target_digest": "6e895dc33b955743ddecd116c8e270d21a80a7da5ef9e51a2037ecf25bf74317"
+  },
+  "target_id": "proposition"
+}

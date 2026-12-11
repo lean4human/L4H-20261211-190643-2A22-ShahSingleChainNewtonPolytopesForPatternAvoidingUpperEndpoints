@@ -24,6 +24,30 @@
           "value": "正面答案将给出只取决于上端点的充分条件，保证每个以上端点为终点的区间都有一条实现全部单项式支撑的饱和链。反例将给出一个上端点规避两种模式的坏区间。"
         }
       },
+      "review": {
+        "boundary_cases": "When the endpoints coincide the empty chain has constant weight one and a zero exponent vector. At size zero only the empty permutation occurs and the exponent list is empty. With fewer than four positions both avoidance conditions hold automatically. Invalid exponent list lengths fail membership in either support.",
+        "correspondence": {
+          "conclusion": "There is one saturated chain between the given endpoints whose weight contains an exponent vector exactly when some saturated chain between those endpoints contains it.",
+          "correspondence": "The prefix of the swap list determines the current permutation. Each cover label contributes one variable chosen from its consecutive indices. The product has nonnegative coefficients and the factorial divisor is positive, so the union of chain supports is exactly the polynomial support.",
+          "definitions": "Definitions One dot One through One dot Three and Notation Two give the upward covers, chain weights and support equality. Definition One dot Five specifies pattern containment by relative order at increasing positions. The target represents these objects by lists of values, swaps and exponents.",
+          "hypotheses": "Both endpoints belong to the same symmetric group. A saturated chain witnesses strong Bruhat comparability. The two avoidance conditions apply only to the upper endpoint, so every comparable lower endpoint is eligible.",
+          "reviewer": "site-review-T5bUF3jjYay4yZgQ2oxRHhKkOBMa1nt3FoAdARZYVfo",
+          "scope": "The registered proposition gives the affirmative direction of Shah's expressly posed fallback subquestion. The hypothesis is on the upper endpoint alone. The full eight-pattern characterization, the two-endpoint conjecture and the question about slides concern distinct statements.",
+          "source_statement": "Shah's Open Problem Two on printed page twelve explicitly asks whether the Postnikov–Stanley polynomial has the single chain property for every lower endpoint whenever the upper endpoint avoids the patterns four two three one and three one four two."
+        },
+        "dependencies": "The support translation uses distributivity, positive coefficients of the chain expansions and the positive common factorial factor from Notation Two. The Lean target imports the Mathlib list permutation module and encodes support by choices of variable indices.",
+        "domains": "Use finite permutations of the positive integers from one through the common size. List positions and variable indices are zero-based in Lean. An exponent list gives multiplicities for the variables before the final position.",
+        "evidence": {
+          "audit_sha256": "2b4d98571a1235cbcffe21d95cfb027011dbefb0ec68da7b062cade895d86672",
+          "owner_pull_request": 1,
+          "proposal_sha256": "254bb35210844676f1886aece8d342cf90cbaea8cf3dc4afc4912f1715cdcc8e"
+        },
+        "nonvacuity": "Identity permutations meet both pattern requirements in every size. In size two the increasing and decreasing permutations are joined by a single upward cover, so the hypotheses include an interval with distinct endpoints and a nonconstant chain weight.",
+        "preparer": "site-publication-7541a52eb0dc72149dd65d611ee36a8c609a4389",
+        "reviewer": "site-review-T5bUF3jjYay4yZgQ2oxRHhKkOBMa1nt3FoAdARZYVfo",
+        "source_sha256": "c181030d2f61dd86c6eeb0ae377225a3621f73a0ce750100b56de94b0a6d5a01",
+        "target_digest": "6e895dc33b955743ddecd116c8e270d21a80a7da5ef9e51a2037ecf25bf74317"
+      },
       "source": {
         "authors": [
           "Kian C. Shah"
@@ -34,7 +58,7 @@
         "revision": "7541a52eb0dc72149dd65d611ee36a8c609a4389",
         "sha256": "c181030d2f61dd86c6eeb0ae377225a3621f73a0ce750100b56de94b0a6d5a01"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6e895dc33b955743ddecd116c8e270d21a80a7da5ef9e51a2037ecf25bf74317"
     }
   }
